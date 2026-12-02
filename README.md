@@ -12,4 +12,6 @@ Open the `archive` folder, click the zip for the week you want, then click the d
 
 ## Run it now
 
-Open the Actions tab, choose "Weekly full-text archive", and click "Run workflow". It takes about a minute. Running it again in the same week replaces that week's zip with a fresh copy.
+Click **Upload to Git** on your AI news site. The first time, it asks for a GitHub key: create a fine-grained key that only has access to this repository, with Actions set to "Read and write", and paste it in. The key stays in that browser only.
+
+You can also open the Actions tab here, choose "Weekly full-text archive", and click "Run workflow" (optionally typing a week such as 2026-W49). It takes about a minute. Running it again in the same week replaces that week's zip with a fresh copy.

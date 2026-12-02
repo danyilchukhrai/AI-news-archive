@@ -124,6 +124,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--week", help="ISO week such as 2026-W49 (default: this week, else last week)")
     ap.add_argument("--out", default=str(HERE / "archive"), help="folder for the zips (default: archive/)")
     args = ap.parse_args(argv)
+    if args.week and not re.fullmatch(r"\d{4}-W\d{2}", args.week):
+        sys.exit(f"Week must look like 2026-W49, not {args.week!r}.")
 
     week, stories = load_digest(args.week)
     print(f"{len(stories)} stories for {week} from {PUBLIC_REPO}")
