@@ -1,0 +1,38 @@
+# Save this file in the private repository as: .github/workflows/full-text-archive.yml
+name: Weekly full-text archive
+
+on:
+  schedule:
+    - cron: "0 8 * * 1"      # every Monday at 08:00 UTC, an hour after the public site updates
+  workflow_dispatch:          # adds a "Run workflow" button in the Actions tab
+
+permissions:
+  contents: write             # save the zip to this repository
+
+concurrency:
+  group: full-text-archive
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install the article text extractor
+        run: pip install trafilatura==2.0.0
+
+      - name: Save this week's articles
+        run: python archive.py
+
+      - name: Save the zip to this repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add archive
+          git diff --cached --quiet || git commit -m "Full-text archive $(date -u +%G-W%V)"
+          git push
