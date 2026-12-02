@@ -70,6 +70,12 @@ def full_text(story: dict) -> tuple[str | None, str | None]:
     except Exception as e:
         return None, f"The page could not be loaded ({type(e).__name__})."
     text = trafilatura.extract(page, url=url, include_comments=False, include_tables=False, favor_precision=True)
+    expected = story.get("words") or 0
+    if not text or (expected and len(text.split()) < expected * 0.6):
+        # Looks incomplete: try the more thorough mode and keep whichever finds more of the article.
+        wider = trafilatura.extract(page, url=url, include_comments=False, include_tables=False, favor_recall=True)
+        if wider and len(wider.split()) > len((text or "").split()):
+            text = wider
     if not text or len(text.split()) < 40:
         return None, "No article text was found on the page. It may be behind a paywall."
     return text.strip(), None
